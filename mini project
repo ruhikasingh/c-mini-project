@@ -1,0 +1,59 @@
+/*
+Mini Project Title: Toll Booth Vehicle Count System
+Student Name: Ruhika Singh
+Language Used: C
+
+Aim:
+To count different types of vehicles passing through a toll booth
+using arrays, loops, and conditional statements.
+*/
+
+#include <stdio.h>
+
+int main() {
+
+    // Array to store count of vehicles
+    // Index: 0-Car, 1-Bike, 2-Bus, 3-Truck
+    int vehicleCount[4] = {0, 0, 0, 0};
+
+    int choice, totalVehicles = 0;
+
+    // Display menu to the user
+    printf("Toll Booth Vehicle Count System\n");
+    printf("Developed by Ruhika Singh\n\n");
+
+    printf("Vehicle Types:\n");
+    printf("1. Car\n");
+    printf("2. Bike\n");
+    printf("3. Bus\n");
+    printf("4. Truck\n");
+    printf("0. Exit\n");
+
+    // Loop to take vehicle entries
+    while (1) {
+        printf("\nEnter vehicle type number: ");
+        scanf("%d", &choice);
+
+        if (choice == 0) {
+            break;   // Exit from loop
+        }
+
+        if (choice >= 1 && choice <= 4) {
+            vehicleCount[choice - 1]++;   // Increase count
+            totalVehicles++;
+        } else {
+            printf("Invalid choice! Try again.");
+        }
+    }
+
+    // Display final counts
+    printf("\n--- Vehicle Count Summary ---\n");
+    printf("Cars   : %d\n", vehicleCount[0]);
+    printf("Bikes  : %d\n", vehicleCount[1]);
+    printf("Buses  : %d\n", vehicleCount[2]);
+    printf("Trucks : %d\n", vehicleCount[3]);
+
+    printf("Total Vehicles: %d\n", totalVehicles);
+
+    return 0;
+}
